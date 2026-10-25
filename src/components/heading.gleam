@@ -1,4 +1,4 @@
-import components/markdown/icon
+import components/icon
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html

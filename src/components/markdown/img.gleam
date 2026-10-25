@@ -1,4 +1,4 @@
-import components/markdown/icon
+import components/icon
 import gleam/dict.{type Dict}
 import gleam/option.{type Option, None, Some}
 import lustre/attribute
@@ -27,9 +27,31 @@ pub fn view(
       ),
       ..title
     ]),
-    html.span([attribute.class("na-image-mask")], [
-      icon.eye(src),
-      icon.eye_invisible(),
-    ]),
+    html.span([attribute.class("na-image-mask")], [eye(src), eye_invisible()]),
   ])
+}
+
+fn eye(src: String) -> Element(msg) {
+  icon.mask("icons/eye.svg", [#("width", "24px"), #("height", "24px")], [
+    attribute.attribute("role", "button"),
+    attribute.attribute("aria-label", "Open the image in a new tab"),
+    attribute.attribute("data-icon", "interactive-button/outline/eye"),
+    attribute.attribute("onclick", "window.open('" <> src <> "')"),
+  ])
+}
+
+fn eye_invisible() -> Element(msg) {
+  icon.mask(
+    "icons/eye-invisible.svg",
+    [#("width", "24px"), #("height", "24px")],
+    [
+      attribute.attribute("role", "note"),
+      attribute.attribute("aria-label", "The image failed to load"),
+      attribute.attribute("aria-disabled", "true"),
+      attribute.attribute(
+        "data-icon",
+        "interactive-button/outline/eye-invisible",
+      ),
+    ],
+  )
 }
