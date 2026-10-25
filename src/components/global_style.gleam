@@ -32,7 +32,7 @@ fn init(_) -> #(Nil, Effect(Msg)) {
 }
 
 fn primary_style() -> String {
-  "@import \"https://ga.jspm.io/npm:@nanarino/stylus@2.0.2/dist/style.min.css\";"
+  "@import \"https://unpkg.com/@nanarino/stylus@latest/dist/style.min.css\";"
   <> ":root {color: var(--color, oklch(0.4 0.15 var(--hue-primary)));}"
 }
 
