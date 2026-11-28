@@ -9,6 +9,8 @@ import lustre/effect.{type Effect}
 import lustre/element.{type Element}
 import lustre/element/html
 
+const stylus = "https://unpkg.com/@nanarino/stylus@latest/dist/style.min.css"
+
 pub fn register() -> Nil {
   let _ = lustre.register(app(), "global-style")
   Nil
@@ -32,8 +34,7 @@ fn init(_) -> #(Nil, Effect(Msg)) {
 }
 
 fn primary_style() -> String {
-  "@import \"https://unpkg.com/@nanarino/stylus@latest/dist/style.min.css\";"
-  <> ":root {color: var(--color, oklch(0.4 0.15 var(--hue-primary)));}"
+  ":root {color: var(--color, oklch(0.4 0.15 var(--hue-primary)));}"
 }
 
 fn range(from: Int, to: Int) -> List(Int) {
@@ -58,8 +59,8 @@ fn view(_model: Nil) -> Element(Msg) {
 }
 
 fn inject(href: String) -> Effect(Msg) {
-  effect.from(fn(_) { inject_stylesheet(href) })
+  effect.from(fn(_) { inject_stylesheets(stylus, href) })
 }
 
-@external(javascript, "../index_ffi.mjs", "injectStylesheet")
-fn inject_stylesheet(path: String) -> Nil
+@external(javascript, "../index_ffi.mjs", "injectStylesheets")
+fn inject_stylesheets(stylus_href: String, index_href: String) -> Nil

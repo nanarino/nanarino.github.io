@@ -3,7 +3,7 @@
  * 背景色默认 --bg-color, #1111；
  */
 
-@import "https://fonts.googleapis.com/css?family=Gloria+Hallelujah&display=swap";
+@import "https://fonts.googleapis.com/css?family=Gloria+Hallelujah&display=block";
 :root {
   zoom: 1.25;
   --font-family-base: "Gloria Hallelujah";

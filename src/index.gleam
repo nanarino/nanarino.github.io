@@ -10,6 +10,11 @@ import mork
 
 const stylesheet = "index.css"
 
+const await_assets_style = "
+await-assets { display: block }
+await-assets:not(:defined) { visibility: hidden }
+"
+
 pub fn main() {
   global_style.register()
   let app = lustre.application(init, update, view)
@@ -49,9 +54,10 @@ fn view(model: Model) -> Element(Msg) {
   }
 
   element.fragment([
+    element.element("style", [], [html.text(await_assets_style)]),
     global_style.element(stylesheet),
     global_bg.element(),
-    html.div([], content),
+    element.element("await-assets", [], content),
   ])
 }
 
